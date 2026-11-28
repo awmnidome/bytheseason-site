@@ -2,10 +2,12 @@
 import '@fontsource/young-serif';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
-import { site } from '../site';
+import { currentSeason, site, type Season } from '../site';
 
-interface Props { title?: string; description?: string; image?: string; type?: string }
-const { title, description = site.tagline, image, type = 'website' } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; type?: string; season?: Season }
+// `season` fixes the look on a season's own page; otherwise it follows today's date.
+const { title, description = site.tagline, image, type = 'website', season } = Astro.props;
+const buildSeason = season ?? currentSeason();
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
@@ -19,11 +21,24 @@ const nav = [
 const social = Object.entries(site.social).filter(([, u]) => u);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-season={buildSeason}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#2e6a4c" />
+    {!season && (
+      <script is:inline>
+        // Pick the season from the visitor's date (northern hemisphere, as in the app).
+        // ?season=winter|spring|summer|fall previews another season.
+        (function () {
+          var all = ['winter', 'spring', 'summer', 'fall'];
+          var q = new URLSearchParams(location.search).get('season');
+          var m = new Date().getMonth();
+          var s = m === 11 || m < 2 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'fall';
+          document.documentElement.dataset.season = all.indexOf(q) >= 0 ? q : s;
+        })();
+      </script>
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -43,7 +58,7 @@ const social = Object.entries(site.social).filter(([, u]) => u);
   <body>
     <header class="topbar">
       <div class="wrap">
-        <a class="brand" href="/">By The Season</a>
+        <a class="brand" href="/">By The Season<span class="brand-mark" aria-hidden="true"></span></a>
         <nav class="nav" aria-label="Main">
           {nav.map((n) => (
             <a href={n.href} aria-current={path.startsWith(n.href.split('/').slice(0, 2).join('/')) ? 'page' : undefined}>{n.label}</a>

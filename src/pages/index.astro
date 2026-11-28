@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import AppButton from '../components/AppButton.astro';
+import SeasonArt from '../components/SeasonArt.astro';
 import { publishedPosts } from '../posts';
-import { currentSeason, seasonInfo, seasons, site } from '../site';
+import { currentSeason, seasonHero, seasonInfo, seasons, site } from '../site';
 
 const now = currentSeason();
 const posts = await publishedPosts();
@@ -12,12 +13,13 @@ const latest = inSeason.length ? inSeason : posts.slice(0, 6);
 ---
 <Base>
   <section class="hero">
-    <div>
-      <p class={`chip s-${now}`} style="display:inline-block;margin:0 0 12px">It’s {seasonInfo[now].label.toLowerCase()}</p>
+    <SeasonArt />
+    <div class="hero-text">
+      {seasons.map((s) => <p class={`hero-kicker for-season for-${s}`}>{seasonHero[s].kicker}</p>)}
       <h1>Cook, grow and wander with the seasons.</h1>
-      <p class="muted">Seasonal recipes, a backyard garden through the year, and trips timed for the best of each season.</p>
+      {seasons.map((s) => <p class={`for-season for-${s}`}>{seasonHero[s].line}</p>)}
       <p style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn" href={`/season/${now}/`}>See what’s in season</a>
+        {seasons.map((s) => <a class={`btn for-season for-${s}`} href={`/season/${s}/`}>See what’s good this {seasonInfo[s].label.toLowerCase()}</a>)}
         <a class="btn secondary" href="/app/">Get the recipe app</a>
       </p>
     </div>
@@ -36,7 +38,7 @@ const latest = inSeason.length ? inSeason : posts.slice(0, 6);
     <h2>Browse by season</h2>
     <div class="seasons">
       {seasons.map((s) => (
-        <a class={`season-tile s-${s}`} href={`/season/${s}/`}>
+        <a class={`season-tile s-${s} for-now-${s}`} href={`/season/${s}/`}>
           <strong style="color:var(--ink)">{seasonInfo[s].label}</strong>
           <span>{seasonInfo[s].blurb}</span>
         </a>

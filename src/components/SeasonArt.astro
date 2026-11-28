@@ -1,0 +1,49 @@
+---
+// Decorative artwork for each season. Colors come from the season's tokens,
+// so light and dark themes both work. Only the current season's piece shows.
+---
+<div class="hero-art" aria-hidden="true">
+  <!-- Winter: snowflakes and a citrus slice -->
+  <svg class="for-season for-winter" viewBox="0 0 400 400">
+    <g class="drift"><circle cx="250" cy="210" r="92" class="art-b" /><circle cx="250" cy="210" r="76" class="art-c" />
+      <g class="art-line" style="stroke:var(--accent-2);stroke-width:5">
+        <path d="M250 140v140M180 210h140M200 160l100 100M300 160l-100 100" /></g></g>
+    <g class="art-line drift d2"><path d="M90 80v80M55 100l70 40M55 140l70-40" /><path d="M78 72l12 12 12-12M78 168l12-12 12 12" /></g>
+    <g class="art-line drift d3" style="stroke-width:5"><path d="M330 40v56M306 54l48 28M306 82l48-28" /></g>
+    <g class="art-line drift" style="stroke-width:4"><path d="M120 300v44M101 311l38 22M101 333l38-22" /></g>
+    <circle cx="170" cy="70" r="6" class="art-a" /><circle cx="360" cy="330" r="8" class="art-a" /><circle cx="60" cy="230" r="5" class="art-a" />
+  </svg>
+  <!-- Spring: sprouts and blossoms -->
+  <svg class="for-season for-spring" viewBox="0 0 400 400">
+    <path class="art-line" d="M200 360c0-60 0-110 10-170" />
+    <path class="art-a drift" d="M208 230c-70 0-100-40-104-90 60-4 100 30 104 90z" />
+    <path class="art-a drift d2" d="M212 200c10-70 60-100 120-96-6 60-50 100-120 96z" />
+    <g transform="translate(300 290)"><g class="drift d3">
+      <circle r="22" cy="-30" class="art-c" /><circle r="22" cx="29" cy="-9" class="art-c" /><circle r="22" cx="18" cy="25" class="art-c" />
+      <circle r="22" cx="-18" cy="25" class="art-c" /><circle r="22" cx="-29" cy="-9" class="art-c" /><circle r="14" class="art-b" /></g></g>
+    <g transform="translate(90 290) scale(.7)"><g class="drift d2">
+      <circle r="22" cy="-30" class="art-c" /><circle r="22" cx="29" cy="-9" class="art-c" /><circle r="22" cx="18" cy="25" class="art-c" />
+      <circle r="22" cx="-18" cy="25" class="art-c" /><circle r="22" cx="-29" cy="-9" class="art-c" /><circle r="14" class="art-b" /></g></g>
+    <circle cx="320" cy="60" r="8" class="art-b" /><circle cx="70" cy="110" r="6" class="art-b" />
+  </svg>
+  <!-- Summer: the sun and a tomato -->
+  <svg class="for-season for-summer" viewBox="0 0 400 400">
+    <g class="drift d3"><circle cx="270" cy="120" r="62" class="art-c" />
+      <g class="art-line" style="stroke:var(--accent-2);stroke-width:7">
+        <path d="M270 20v24M270 196v24M170 120h24M346 120h24M199 49l17 17M324 174l17 17M199 191l17-17M324 66l17-17" /></g></g>
+    <g class="drift"><circle cx="160" cy="270" r="88" class="art-a" />
+      <path class="art-line" style="stroke:var(--spring, #5f8f3a);stroke-width:8" d="M160 184c-14-18-34-22-50-18M160 184c10-20 30-26 48-22M160 184v-20" />
+      <ellipse cx="128" cy="240" rx="16" ry="26" fill="#fff" opacity=".25" transform="rotate(30 128 240)" /></g>
+    <circle cx="330" cy="310" r="10" class="art-b" /><circle cx="60" cy="120" r="7" class="art-b" />
+  </svg>
+  <!-- Fall: falling leaves and an acorn -->
+  <svg class="for-season for-fall" viewBox="0 0 400 400">
+    <g class="drift"><path class="art-a" d="M150 70c70 10 110 70 90 150-80-10-120-70-90-150z" />
+      <path class="art-line" style="stroke:var(--accent-wash);stroke-width:4" d="M156 82c20 50 50 100 82 136" /></g>
+    <g class="drift d2"><path class="art-b" d="M300 170c50 30 60 90 20 140-50-30-60-90-20-140z" />
+      <path class="art-line" style="stroke:var(--accent-wash);stroke-width:4" d="M302 180c6 40 10 80 18 128" /></g>
+    <g class="drift d3"><path class="art-c" d="M90 250c50-10 90 20 96 70-50 10-90-20-96-70z" /></g>
+    <g transform="translate(240 330)"><g class="drift d2"><ellipse rx="20" ry="24" cy="10" class="art-c" /><path class="art-a" d="M-26 -4a26 14 0 0 1 52 0z" /><path class="art-line" style="stroke-width:5" d="M0 -16v-10" /></g></g>
+    <circle cx="340" cy="70" r="7" class="art-a" /><circle cx="60" cy="150" r="6" class="art-b" />
+  </svg>
+</div>

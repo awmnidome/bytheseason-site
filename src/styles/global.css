@@ -50,9 +50,9 @@
 body { margin: 0; background: var(--paper); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 12px; }
-a { color: var(--basil); }
+a { color: var(--accent); }
 img { max-width: 100%; height: auto; border-radius: var(--radius); }
-:focus-visible { outline: 3px solid var(--basil); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--gutter); }
 .prose { max-width: 680px; }
@@ -63,16 +63,16 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .brand { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); text-decoration: none; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nav a { color: var(--ink); text-decoration: none; padding: 10px 12px; border-radius: 999px; font-weight: 500; }
-.nav a:hover, .nav a[aria-current='page'] { background: var(--basil-wash); }
+.nav a:hover, .nav a[aria-current='page'] { background: var(--accent-wash); }
 
 main.wrap { padding-top: 32px; padding-bottom: 64px; }
 
-.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--basil); color: var(--basil-ink); text-decoration: none; font-weight: 600; border: 0; }
-.btn.secondary { background: transparent; color: var(--basil); border: 2px solid var(--basil); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; border: 0; transition: filter .15s; }
+.btn:hover { filter: brightness(1.08); }
+.btn.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.app-band .btn { background: var(--basil); color: var(--basil-ink); }
 .btn[aria-disabled='true'] { opacity: .65; pointer-events: none; }
 
-.hero { display: grid; gap: 24px; padding: 24px 0 40px; }
-.hero p { font-size: 1.2rem; max-width: 560px; }
 
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .chip { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 600; text-decoration: none; border: 1px solid currentColor; }
@@ -104,3 +104,50 @@ main.wrap { padding-top: 32px; padding-bottom: 64px; }
 .footer .wrap { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
 .footer a { color: var(--muted); }
 .footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Seasons ----------
+   <html data-season> is set from today's date by a tiny script in <head>
+   (or fixed on a season's own page). Everything seasonal reads these tokens. */
+:root, [data-season='fall'] { --accent: #9a5520; --accent-ink: #fff; --accent-wash: #f6ebdf; --accent-soft: #e9c9a6; --accent-2: #c8402f; }
+[data-season='winter'] { --accent: #3f6b8a; --accent-ink: #fff; --accent-wash: #e6eef4; --accent-soft: #bcd3e3; --accent-2: #e08a2e; }
+[data-season='spring'] { --accent: #4a7a2c; --accent-ink: #fff; --accent-wash: #ebf3e2; --accent-soft: #f2c6d3; --accent-2: #d9688b; }
+[data-season='summer'] { --accent: #b8372a; --accent-ink: #fff; --accent-wash: #fbeae3; --accent-soft: #f7d36b; --accent-2: #e9a21b; }
+@media (prefers-color-scheme: dark) {
+  :root, [data-season='fall'] { --accent: #e3a06a; --accent-ink: #1f130a; --accent-wash: #2e2218; --accent-soft: #8a5a33; --accent-2: #f0705e; }
+  [data-season='winter'] { --accent: #8cb8d8; --accent-ink: #0d1a24; --accent-wash: #1a2630; --accent-soft: #2f4a5e; --accent-2: #f0a85a; }
+  [data-season='spring'] { --accent: #a5d27e; --accent-ink: #13200a; --accent-wash: #1e2a17; --accent-soft: #c77d97; --accent-2: #f08fb0; }
+  [data-season='summer'] { --accent: #f0705e; --accent-ink: #2a0d08; --accent-wash: #2e1b17; --accent-soft: #e8c04e; --accent-2: #f5c04a; }
+}
+
+/* A thin seasonal stripe along the top of every page. */
+.topbar { border-top: 5px solid var(--accent); }
+.brand-mark { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--accent); margin-left: .12em; vertical-align: .12em; }
+
+/* Only the current season's piece of seasonal content shows. */
+[data-season='winter'] .for-season:not(.for-winter), [data-season='spring'] .for-season:not(.for-spring),
+[data-season='summer'] .for-season:not(.for-summer), [data-season='fall'] .for-season:not(.for-fall) { display: none; }
+
+.hero { position: relative; overflow: hidden; margin: -32px calc(-1 * var(--gutter)) 40px; padding: 56px var(--gutter) 48px; background: var(--accent-wash); border-radius: 0 0 28px 28px; }
+@media (min-width: 1072px) { .hero { margin-left: 0; margin-right: 0; padding-left: 48px; padding-right: 48px; } }
+.hero-text { position: relative; z-index: 1; max-width: 560px; }
+.hero-text p { font-size: 1.2rem; }
+.hero-kicker { display: inline-block; margin: 0 0 14px; padding: 4px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: .9rem !important; letter-spacing: .02em; }
+.hero { min-height: 400px; }
+.hero-art { position: absolute; right: 0; top: 20px; bottom: 20px; aspect-ratio: 1; max-width: 40%; color: var(--accent); pointer-events: none; }
+.hero-art svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 720px) {
+  .hero { min-height: 0; }
+  .hero-art { max-width: none; width: 75%; right: -20%; top: auto; bottom: -10%; opacity: .25; }
+}
+.art-a { fill: var(--accent); } .art-b { fill: var(--accent-2); } .art-c { fill: var(--accent-soft); }
+.art-line { stroke: var(--accent); fill: none; stroke-linecap: round; stroke-width: 6; }
+@media (prefers-reduced-motion: no-preference) {
+  .drift { animation: drift 9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  .drift.d2 { animation-duration: 12s; animation-delay: -4s; }
+  .drift.d3 { animation-duration: 15s; animation-delay: -7s; }
+  @keyframes drift { from { transform: translateY(-6px) rotate(-6deg); } to { transform: translateY(8px) rotate(8deg); } }
+}
+
+/* The current season's tile and chip stand out. */
+[data-season='winter'] .for-now-winter, [data-season='spring'] .for-now-spring,
+[data-season='summer'] .for-now-summer, [data-season='fall'] .for-now-fall { background: var(--accent-wash); box-shadow: 0 0 0 2px currentColor inset; }

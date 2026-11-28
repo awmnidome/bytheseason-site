@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild daily (midnight Arizona time) so date-based content, like
+  # "New this winter" and scheduled posts, turns over on its own.
+  schedule:
+    - cron: '0 7 * * *'
 
 permissions:
   contents: read
