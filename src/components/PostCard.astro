@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { pillarLabel, seasonInfo } from '../site';
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const d = post.data;
+---
+<article class="card">
+  {d.image && <img src={d.image} alt={d.imageAlt ?? ''} loading="lazy" />}
+  <ul class="chips">
+    <li><a class={`chip s-${d.season}`} href={`/season/${d.season}/`}>{seasonInfo[d.season].label}</a></li>
+    <li><span class="chip muted">{pillarLabel[d.pillar]}</span></li>
+  </ul>
+  <h3><a href={`/blog/${post.id}/`}>{d.title}</a></h3>
+  <p class="muted" style="margin:0">{d.description}</p>
+</article>

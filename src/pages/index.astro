@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import AppButton from '../components/AppButton.astro';
+import { publishedPosts } from '../posts';
+import { currentSeason, seasonInfo, seasons, site } from '../site';
+
+const now = currentSeason();
+const posts = await publishedPosts();
+const inSeason = posts.filter((p) => p.data.season === now).slice(0, 6);
+const latest = inSeason.length ? inSeason : posts.slice(0, 6);
+---
+<Base>
+  <section class="hero">
+    <div>
+      <p class={`chip s-${now}`} style="display:inline-block;margin:0 0 12px">It’s {seasonInfo[now].label.toLowerCase()}</p>
+      <h1>Cook, grow and wander with the seasons.</h1>
+      <p class="muted">Seasonal recipes, a backyard garden through the year, and trips timed for the best of each season.</p>
+      <p style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href={`/season/${now}/`}>See what’s in season</a>
+        <a class="btn secondary" href="/app/">Get the recipe app</a>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>{inSeason.length ? `New this ${seasonInfo[now].label.toLowerCase()}` : 'Latest'}</h2>
+    {latest.length ? (
+      <div class="grid">{latest.map((post) => <PostCard post={post} />)}</div>
+    ) : (
+      <p class="muted">The first posts are on their way.</p>
+    )}
+  </section>
+
+  <section style="margin-top:48px">
+    <h2>Browse by season</h2>
+    <div class="seasons">
+      {seasons.map((s) => (
+        <a class={`season-tile s-${s}`} href={`/season/${s}/`}>
+          <strong style="color:var(--ink)">{seasonInfo[s].label}</strong>
+          <span>{seasonInfo[s].blurb}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="app-band">
+    <div>
+      <h2>Take the recipes to your kitchen</h2>
+      <p>{site.app.name} saves recipes from this site in one tap, scales them, builds your shopping list, and works offline.</p>
+    </div>
+    <AppButton />
+  </section>
+</Base>

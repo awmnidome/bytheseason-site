@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="About" description="Why By The Season exists and who’s behind it.">
+  <div class="prose">
+    <h1>About By The Season</h1>
+    <p>By The Season is about living a little closer to the calendar: cooking what’s good right now, growing a garden that changes every few months, and planning trips around the best time to go.</p>
+    <p>Everything here is sorted by season and by three simple things to do in it: <strong>cook</strong>, <strong>grow</strong> and <strong>wander</strong>.</p>
+    <p>It started as a hobby, a place to keep the recipes and garden notes I come back to every year. If you like that kind of thing, you’re in the right place.</p>
+    {site.contactEmail && <p>Say hello at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
+  </div>
+</Base>

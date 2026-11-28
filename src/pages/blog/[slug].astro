@@ -1,0 +1,78 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AppButton from '../../components/AppButton.astro';
+import { publishedPosts } from '../../posts';
+import { pillarLabel, seasonInfo, site } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const r = d.recipe;
+const iso = (m?: number) => (m ? `PT${m}M` : undefined);
+const fmt = (m?: number) => (!m ? '' : m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+
+// schema.org Recipe: Google recipe results, and one-tap import into the app.
+const recipeLd = r && {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: d.title,
+  description: d.description,
+  url,
+  datePublished: d.date.toISOString().slice(0, 10),
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  image: d.image ? [new URL(d.image, Astro.site).href] : undefined,
+  recipeYield: r.servings ? `${r.servings} servings` : undefined,
+  prepTime: iso(r.prepMinutes),
+  cookTime: iso(r.cookMinutes),
+  totalTime: iso((r.prepMinutes ?? 0) + (r.cookMinutes ?? 0) || undefined),
+  keywords: [d.season, ...r.tags].join(', '),
+  recipeIngredient: r.ingredients,
+  recipeInstructions: r.steps.map((text) => ({ '@type': 'HowToStep', text })),
+};
+const articleLd = !r && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  url,
+  datePublished: d.date.toISOString().slice(0, 10),
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  image: d.image ? [new URL(d.image, Astro.site).href] : undefined,
+};
+---
+<Base title={d.title} description={d.description} image={d.image} type="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(recipeLd || articleLd)} />
+  <article class="prose">
+    <ul class="chips" style="margin-bottom:12px">
+      <li><a class={`chip s-${d.season}`} href={`/season/${d.season}/`}>{seasonInfo[d.season].label}</a></li>
+      <li><span class="chip muted">{pillarLabel[d.pillar]}</span></li>
+    </ul>
+    <h1>{d.title}</h1>
+    <p class="muted">{d.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
+    {d.image && <img src={d.image} alt={d.imageAlt ?? ''} />}
+    <Content />
+
+    {r && (
+      <section class="recipe-box" id="recipe">
+        <h2>{d.title}</h2>
+        <div class="recipe-meta">
+          {r.servings && <span>Serves {r.servings}</span>}
+          {r.prepMinutes && <span>Prep {fmt(r.prepMinutes)}</span>}
+          {r.cookMinutes && <span>Cook {fmt(r.cookMinutes)}</span>}
+        </div>
+        <h3>Ingredients</h3>
+        <ul>{r.ingredients.map((i) => <li>{i}</li>)}</ul>
+        <h3>Method</h3>
+        <ol>{r.steps.map((s) => <li>{s}</li>)}</ol>
+        <p class="muted" style="margin-bottom:12px">Save this recipe to {site.app.name}: tap Share in your browser and choose {site.app.name}.</p>
+        <AppButton />
+      </section>
+    )}
+  </article>
+</Base>

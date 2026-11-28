@@ -1,0 +1,39 @@
+// One place for the settings that change at launch.
+export const site = {
+  name: 'By The Season',
+  tagline: 'Cook, grow and wander with the seasons.',
+  url: 'https://bytheseason.com',
+  // Fill in when the app is on Google Play. Until then the site says "Coming soon".
+  app: {
+    name: 'Recipe Box',
+    playStoreUrl: '',
+  },
+  // Fill in the full profile links; empty ones are hidden.
+  social: {
+    instagram: '',
+    facebook: '',
+    pinterest: '',
+  },
+  contactEmail: '',
+};
+
+export const seasons = ['winter', 'spring', 'summer', 'fall'] as const;
+export type Season = (typeof seasons)[number];
+
+export const seasonInfo: Record<Season, { label: string; blurb: string }> = {
+  winter: { label: 'Winter', blurb: 'Slow braises, citrus, and planning next year’s garden.' },
+  spring: { label: 'Spring', blurb: 'First greens, seed starting, and getting back outside.' },
+  summer: { label: 'Summer', blurb: 'Tomatoes, grilling, harvest gluts, and long days away.' },
+  fall: { label: 'Fall', blurb: 'Squash, apples, putting the garden to bed, and cozy trips.' },
+};
+
+export const pillarLabel = { cook: 'Cook', grow: 'Grow', wander: 'Wander' } as const;
+
+// Northern-hemisphere seasons by month, matching the app's filters.
+export function currentSeason(d = new Date()): Season {
+  const m = d.getMonth();
+  if (m === 11 || m <= 1) return 'winter';
+  if (m <= 4) return 'spring';
+  if (m <= 7) return 'summer';
+  return 'fall';
+}
