@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import AppButton from '../components/AppButton.astro';
 import { site } from '../site';
 ---
-<Base title="The recipe app" description={`${site.app.name}: save recipes from By The Season and the web, plan meals, and cook offline.`}>
+<Base title="The recipe app" description={`The ${site.app.name} app: save recipes from By The Season and the web, plan meals, and cook offline.`}>
   <div class="prose">
-    <h1>{site.app.name}</h1>
-    <p style="font-size:1.2rem">The By The Season recipe app. Keep every recipe you love on your phone, even offline.</p>
+    <h1>The {site.app.name} app</h1>
+    <p style="font-size:1.2rem">Our recipe app. Keep every recipe you love on your phone, even offline.</p>
     <p><AppButton /></p>
     <h2>What it does</h2>
     <ul>

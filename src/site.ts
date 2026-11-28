@@ -5,7 +5,11 @@ export const site = {
   url: 'https://bytheseason.com',
   // Fill in when the app is on Google Play. Until then the site says "Coming soon".
   app: {
-    name: 'Recipe Box',
+    // Exactly as the app is named on the phone and in its share menu.
+    name: 'By the Season',
+    packageId: 'com.bytheseason.recipes',
+    // Set to `https://play.google.com/store/apps/details?id=com.bytheseason.recipes`
+    // once the app is published on Google Play.
     playStoreUrl: '',
   },
   // Fill in the full profile links; empty ones are hidden.
