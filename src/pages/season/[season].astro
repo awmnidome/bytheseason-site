@@ -15,7 +15,7 @@ const pillars = (['cook', 'grow', 'wander'] as const).map((k) => ({
   posts: posts.filter((p) => p.data.pillar === k),
 }));
 ---
-<Base title={info.label} description={info.blurb}>
+<Base title={info.label} description={info.blurb} season={season}>
   <ul class="chips" style="margin-bottom:16px">
     {seasons.map((s) => (
       <li><a class={`chip s-${s}`} href={`/season/${s}/`} aria-current={s === season ? 'page' : undefined}

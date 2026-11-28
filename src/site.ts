@@ -31,6 +31,14 @@ export const seasonInfo: Record<Season, { label: string; blurb: string }> = {
   fall: { label: 'Fall', blurb: 'Squash, apples, putting the garden to bed, and cozy trips.' },
 };
 
+// The home page's welcome line for each season.
+export const seasonHero: Record<Season, { kicker: string; line: string }> = {
+  winter: { kicker: 'It’s winter', line: 'Slow food for short days, citrus at its peak, and next year’s garden on paper.' },
+  spring: { kicker: 'It’s spring', line: 'First greens, seeds in the ground, and days long enough to get outside again.' },
+  summer: { kicker: 'It’s summer', line: 'Tomatoes by the bowlful, dinner off the grill, and trips that make the most of long days.' },
+  fall: { kicker: 'It’s fall', line: 'Squash and apples, putting the garden to bed, and cozy trips while the leaves turn.' },
+};
+
 export const pillarLabel = { cook: 'Cook', grow: 'Grow', wander: 'Wander' } as const;
 
 // Northern-hemisphere seasons by month, matching the app's filters.
