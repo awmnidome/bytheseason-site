@@ -14,7 +14,7 @@ const posts = defineCollection({
     imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
     // Filled in for recipe posts. It becomes schema.org Recipe data,
-    // which Google shows as a rich result and the app imports in one tap.
+    // which Google shows as a rich result and recipe apps can import.
     recipe: z
       .object({
         servings: z.number().optional(),

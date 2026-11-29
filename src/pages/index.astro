@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
-import AppButton from '../components/AppButton.astro';
 import SeasonArt from '../components/SeasonArt.astro';
 import { publishedPosts } from '../posts';
-import { currentSeason, seasonHero, seasonInfo, seasons, site } from '../site';
+import { currentSeason, seasonHero, seasonInfo, seasons } from '../site';
 
 const now = currentSeason();
 const posts = await publishedPosts();
@@ -20,7 +19,6 @@ const latest = inSeason.length ? inSeason : posts.slice(0, 6);
       {seasons.map((s) => <p class={`for-season for-${s}`}>{seasonHero[s].line}</p>)}
       <p style="display:flex;gap:12px;flex-wrap:wrap">
         {seasons.map((s) => <a class={`btn for-season for-${s}`} href={`/season/${s}/`}>See what’s good this {seasonInfo[s].label.toLowerCase()}</a>)}
-        <a class="btn secondary" href="/app/">Get the recipe app</a>
       </p>
     </div>
   </section>
@@ -46,11 +44,4 @@ const latest = inSeason.length ? inSeason : posts.slice(0, 6);
     </div>
   </section>
 
-  <section class="app-band">
-    <div>
-      <h2>Take the recipes to your kitchen</h2>
-      <p>The {site.app.name} app saves recipes from this site in one tap, scales them, builds your shopping list, and works offline.</p>
-    </div>
-    <AppButton />
-  </section>
 </Base>

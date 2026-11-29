@@ -23,8 +23,4 @@ Winter is for slow cooking, citrus, and planning next year's garden from the cou
 - How to plan a spring garden in winter
 - A few winter getaways worth the cold
 
-## The recipe app
-
-Alongside the site, I'm building the **By the Season app**, a recipe app for Android. Any recipe here saves to it in one tap, and it scales servings, builds your shopping list and works offline. [Read more about the app](/app/).
-
 Thanks for being here at the start.

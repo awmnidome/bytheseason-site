@@ -1,6 +1,6 @@
 # By The Season
 
-The website at [bytheseason.com](https://bytheseason.com): seasonal recipes, gardening and travel, plus links to the Recipe Box Android app.
+The website at [bytheseason.com](https://bytheseason.com): seasonal recipes, gardening and travel.
 
 Built with [Astro](https://astro.build) and hosted on GitHub Pages. Every push to `main` deploys the site.
 
@@ -27,13 +27,10 @@ recipe:               # optional; for recipe posts
 ---
 ```
 
-A `recipe` block becomes schema.org Recipe data, so Google can show it as a recipe result and the Recipe Box app can import it in one tap. The season is added to the recipe's tags, which the app's season filter reads.
+A `recipe` block becomes schema.org Recipe data, so Google can show it as a recipe result and recipe apps can import it. The season is added to the recipe's tags.
 
-## Launch settings
-`src/site.ts` holds the Google Play link, social profile links and contact email. Until `playStoreUrl` is set, the site shows "Coming soon to Google Play".
-
-## App links (Android)
-To make bytheseason.com links open in the app, add `public/.well-known/assetlinks.json` with the app's package name and the SHA-256 fingerprint of its Play App Signing key (Play Console → Test and release → App integrity), and an `autoVerify` intent filter for `https://bytheseason.com` in the app's AndroidManifest.
+## Settings
+`src/site.ts` holds the social profile links and contact email; empty ones are hidden.
 
 ## Commands
 - `npm install`

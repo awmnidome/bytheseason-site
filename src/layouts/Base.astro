@@ -15,7 +15,6 @@ const path = Astro.url.pathname;
 const nav = [
   { href: '/blog/', label: 'Blog' },
   { href: '/season/winter/', label: 'Seasons' },
-  { href: '/app/', label: 'The app' },
   { href: '/about/', label: 'About' },
 ];
 const social = Object.entries(site.social).filter(([, u]) => u);
@@ -28,7 +27,7 @@ const social = Object.entries(site.social).filter(([, u]) => u);
     <meta name="theme-color" content="#2e6a4c" />
     {!season && (
       <script is:inline>
-        // Pick the season from the visitor's date (northern hemisphere, as in the app).
+        // Pick the season from the visitor's date (northern hemisphere).
         // ?season=winter|spring|summer|fall previews another season.
         (function () {
           var all = ['winter', 'spring', 'summer', 'fall'];

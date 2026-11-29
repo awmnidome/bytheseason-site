@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import AppButton from '../../components/AppButton.astro';
 import { publishedPosts } from '../../posts';
 import { pillarLabel, seasonInfo, site } from '../../site';
 
@@ -17,7 +16,7 @@ const iso = (m?: number) => (m ? `PT${m}M` : undefined);
 const fmt = (m?: number) => (!m ? '' : m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
-// schema.org Recipe: Google recipe results, and one-tap import into the app.
+// schema.org Recipe data, for Google recipe results and recipe apps.
 const recipeLd = r && {
   '@context': 'https://schema.org',
   '@type': 'Recipe',
@@ -70,8 +69,6 @@ const articleLd = !r && {
         <ul>{r.ingredients.map((i) => <li>{i}</li>)}</ul>
         <h3>Method</h3>
         <ol>{r.steps.map((s) => <li>{s}</li>)}</ol>
-        <p class="muted" style="margin-bottom:12px">Save this recipe to the {site.app.name} app: tap Share in your browser and choose {site.app.name}.</p>
-        <AppButton />
       </section>
     )}
   </article>

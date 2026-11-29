@@ -3,15 +3,6 @@ export const site = {
   name: 'By The Season',
   tagline: 'Cook, grow and wander with the seasons.',
   url: 'https://bytheseason.com',
-  // Fill in when the app is on Google Play. Until then the site says "Coming soon".
-  app: {
-    // Exactly as the app is named on the phone and in its share menu.
-    name: 'By the Season',
-    packageId: 'com.bytheseason.recipes',
-    // Set to `https://play.google.com/store/apps/details?id=com.bytheseason.recipes`
-    // once the app is published on Google Play.
-    playStoreUrl: '',
-  },
   // Fill in the full profile links; empty ones are hidden.
   social: {
     instagram: '',
@@ -41,7 +32,7 @@ export const seasonHero: Record<Season, { kicker: string; line: string }> = {
 
 export const pillarLabel = { cook: 'Cook', grow: 'Grow', wander: 'Wander' } as const;
 
-// Northern-hemisphere seasons by month, matching the app's filters.
+// Northern-hemisphere seasons by month.
 export function currentSeason(d = new Date()): Season {
   const m = d.getMonth();
   if (m === 11 || m <= 1) return 'winter';
